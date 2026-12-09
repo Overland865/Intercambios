@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Gift, Plus, Sparkles, Trash2, Users } from 'lucide-react';
+import { Calendar, Gift, Users } from 'lucide-react';
 import { ConfirmDialog, HOLIDAY_CARD_CLASS, Layout } from '../components/Layout';
 import { api, formatLocalDateTime, type ActiveEventSummary } from '../lib/supabase';
 
@@ -54,10 +54,9 @@ export function DashboardPage() {
           </p>
           <Link
             to="/eventos/nuevo"
-            className="w-full sm:w-auto shrink-0 min-h-[48px] py-3 px-5 rounded-2xl bg-gradient-to-r from-[#166534] to-[#15803D] hover:from-[#14532D] hover:to-[#166534] active:scale-[0.985] transition text-white text-sm font-semibold flex items-center justify-center gap-2 border border-[#FDE68A]/35 shadow-lg shadow-black/25"
+            className="w-full sm:w-auto shrink-0 min-h-[48px] py-3 px-5 rounded-2xl bg-gradient-to-r from-[#166534] to-[#15803D] hover:from-[#14532D] hover:to-[#166534] active:scale-[0.985] transition text-white text-sm font-semibold flex items-center justify-center border border-[#FDE68A]/35 shadow-lg shadow-black/25"
           >
-            <Plus className="w-4 h-4 text-[#FDE68A]" aria-hidden="true" />
-            <span>Crear nuevo intercambio</span>
+            Crear nuevo intercambio
           </Link>
         </div>
 
@@ -153,10 +152,9 @@ export function DashboardPage() {
                     {ev.is_participant && (
                       <Link
                         to={`/eventos/${ev.id}/participar`}
-                        className="flex-1 min-h-[42px] flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-[#166534] to-[#15803D] hover:from-[#14532D] hover:to-[#166534] text-white text-xs font-semibold transition"
+                        className="flex-1 min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-gradient-to-r from-[#166534] to-[#15803D] hover:from-[#14532D] hover:to-[#166534] text-white text-xs font-semibold transition"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-[#FDE68A] shrink-0" aria-hidden="true" />
-                        <span>{ev.has_submitted_wishlist ? 'Ver mi sorteo' : 'Ver sorteo y pedir'}</span>
+                        {ev.has_submitted_wishlist ? 'Ver mi sorteo' : 'Ver sorteo y pedir'}
                       </Link>
                     )}
                     {ev.is_creator && (
@@ -164,10 +162,9 @@ export function DashboardPage() {
                         type="button"
                         onClick={() => setDeleteTarget(ev)}
                         aria-label={`Eliminar evento ${ev.title}`}
-                        className="min-h-[42px] px-3 py-2 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#B91C1C] text-xs font-semibold inline-flex items-center justify-center gap-1 transition"
+                        className="min-h-[42px] px-3 py-2 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#B91C1C] text-xs font-semibold inline-flex items-center justify-center transition"
                       >
-                        <Trash2 className="w-4 h-4" aria-hidden="true" />
-                        <span className="sm:hidden">Eliminar</span>
+                        Eliminar
                       </button>
                     )}
                   </div>

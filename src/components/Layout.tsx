@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ChevronDown, Gift, LogOut, Snowflake } from 'lucide-react';
+import { ChevronDown, LogOut, Snowflake } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isSupabaseConfigured } from '../lib/supabase';
 
@@ -105,9 +105,11 @@ export function Layout({
       <header className="sticky top-0 z-20 bg-[#0F3D24]/85 backdrop-blur-md border-b border-[#F59E0B]/35 text-white shadow-sm">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
           <Link to="/" className="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
-            <span className="w-8 h-8 rounded-xl bg-[#C62828] border border-[#FDE68A]/60 flex items-center justify-center shadow-xs shrink-0">
-              <Gift className="w-4 h-4 text-[#FEF3C7]" aria-hidden="true" />
-            </span>
+            <img
+              src="/imane_1_kirby.jpeg"
+              alt="Intercambio"
+              className="w-9 h-9 rounded-xl object-cover border border-[#FDE68A]/70 shadow-xs shrink-0"
+            />
             <span>Intercambio</span>
           </Link>
 
